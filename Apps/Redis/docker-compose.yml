@@ -1,0 +1,58 @@
+name: redis
+services:
+    redis:
+        cpu_shares: 90
+        command: []
+        container_name: redis
+        deploy:
+            resources:
+                limits:
+                    memory: "2147483648"
+                reservations:
+                    memory: "134217728"
+        image: redis:alpine
+        labels:
+            icon: https://cdn.jsdelivr.net/gh/funkman733/casaos-redis-app@main/Apps/Redis/icon.png
+        restart: unless-stopped
+        ports:
+            - target: 6379
+              published: "6379"
+              protocol: tcp
+        volumes:
+            - type: bind
+              source: /DATA/AppData/$AppID/data
+              target: /data
+networks:
+    default:
+        name: redis_default
+x-casaos:
+    architectures:
+        - amd64
+        - arm
+        - arm64
+    author: GiaNetMedia
+    category: Developer
+    description:
+        en_us: |
+            Redis is an open source, in-memory data structure store used as a database,
+            cache, message broker, and streaming engine. Redis provides data structures
+            such as strings, hashes, lists, sets, sorted sets with range queries, bitmaps,
+            hyperloglogs, geospatial indexes, and streams.
+
+            Ideal as caching backend for Nextcloud, Immich, and many other applications
+            that benefit from a fast in-memory key-value store.
+    developer: Redis Ltd.
+    hostname: ""
+    icon: https://cdn.jsdelivr.net/gh/funkman733/casaos-redis-app@main/Apps/Redis/icon.png
+    index: /
+    is_uncontrolled: false
+    main: redis
+    port_map: "6379"
+    scheme: http
+    store_app_id: redis
+    tagline:
+        en_us: In-memory data structure store
+    tips: {}
+    title:
+        custom: ""
+        en_us: Redis
